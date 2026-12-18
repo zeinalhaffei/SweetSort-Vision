@@ -1,0 +1,27 @@
+# Python / build artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local environments and IDEs
+.venv/
+venv/
+env/
+.env
+.idea/
+.vscode/
+.DS_Store
+
+# Local dataset, manifests, weights, logs and output videos
+data/*
+!data/README.md
+outputs/*
+!outputs/README.md
+*.pt
+*.pth
+*.ckpt

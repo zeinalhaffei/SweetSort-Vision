@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sweetsort-vision"
+version = "1.0.0"
+description = "Sweet-potato inspection, quality grading, tracking and sorting using PyTorch and OpenCV."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy",
+  "opencv-python",
+  "torch>=2.0",
+  "torchvision",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

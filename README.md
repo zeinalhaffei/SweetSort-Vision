@@ -252,3 +252,40 @@ Tests cover group splits, model shapes, region extraction, crossing events, touc
 ## Dataset attribution
 
 Jiaming Zhang, Yuzhen Lu, Jiajun Xu. *A machine vision dataset for automated quality inspection and grading of sweetpotatoes*. Data in Brief, 65, 112628 (2026). [Article DOI](https://doi.org/10.1016/j.dib.2026.112628); [dataset DOI](https://doi.org/10.5281/zenodo.18100484).
+
+## Docker Deployment
+
+SweetSort-Vision supports both CPU and NVIDIA GPU inference
+using a single configurable Dockerfile.
+
+### Build CPU Image
+
+```bash
+docker build -t sweetsort:cpu .
+```
+
+### Build GPU Image
+
+Requires an NVIDIA driver and NVIDIA Container Toolkit.
+
+```bash
+docker build \
+  --build-arg TORCH_INDEX_URL=https://download.pytorch.org/whl/cu126 \
+  -t sweetsort:gpu .
+```
+
+### Verify GPU Access
+
+```bash
+docker run --rm --gpus all sweetsort:gpu \
+  python -c "import torch; print(torch.cuda.is_available())"
+```
+
+### Validation
+
+Docker CPU and GPU inference produced identical crossing
+events, grade predictions and temporal fusion diagnostics
+on a 450-frame test clip from Batch 17.
+
+Tested GPU: NVIDIA GeForce GTX 1050 Ti (4 GB).
+CUDA: 12.6.
